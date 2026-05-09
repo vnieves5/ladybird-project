@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paying Attention — Lady Bird & Postfeminist Girlhood</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe6;
+    --terracotta: #c4603a;
+    --burnt: #8b3a1f;
+    --gold: #d4a843;
+    --dust: #b8a99a;
+    --dark: #1a1410;
+    --charcoal: #2d2420;
+    --text: #3a2e28;
+    --light-text: #7a6a60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26,20,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,96,58,0.2);
+  }
+
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--dust);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav ul a:hover { color: var(--terracotta); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 3rem 5rem;
+    position: relative;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,20,16,0.3) 0%,
+      rgba(26,20,16,0.6) 50%,
+      rgba(26,20,16,0.95) 100%
+    ), 
+    radial-gradient(ellipse at 70% 30%, rgba(196,96,58,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(212,168,67,0.15) 0%, transparent 50%);
+    background-color: #2a1a10;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(196,96,58,0.03) 2px,
+        rgba(196,96,58,0.03) 4px
+      );
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--dust);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light-text);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.1s;
+  }
+
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dust);
+    writing-mode: vertical-rl;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--terracotta), transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(196,96,58,0.3);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(245,239,230,0.85);
+    margin-bottom: 1.4rem;
+    max-width: 720px;
+  }
+
+  .citation {
+    font-style: italic;
+    color: var(--dust);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(196,96,58,0.4), transparent);
+    margin: 0;
+  }
+
+  /* THEORY SPLIT */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .theory-card {
+    border-left: 2px solid var(--terracotta);
+    padding-left: 2rem;
+  }
+
+  .theory-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+
+  .theory-card .author {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+
+  .theory-card p {
+    font-size: 0.93rem;
+  }
+
+  /* BLOCKQUOTE */
+  blockquote {
+    border-left: 3px solid var(--terracotta);
+    padding: 1.5rem 2rem;
+    margin: 3rem 0;
+    background: rgba(196,96,58,0.07);
+    border-radius: 0 8px 8px 0;
+  }
+
+  blockquote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  blockquote cite {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dust);
+  }
+
+  /* VIDEO EMBED */
+  .video-container {
+    margin: 3rem 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(196,96,58,0.25);
+    background: var(--charcoal);
+  }
+
+  .video-container iframe {
+    width: 100%;
+    height: 400px;
+    display: block;
+  }
+
+  .video-caption {
+    padding: 1rem 1.5rem;
+    font-size: 0.78rem;
+    color: var(--dust);
+    letter-spacing: 0.05em;
+    border-top: 1px solid rgba(196,96,58,0.15);
+  }
+
+  /* CLOSE READING */
+  .close-reading-section {
+    background: var(--charcoal);
+    padding: 7rem 0;
+  }
+
+  .close-reading-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .markers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .marker-card {
+    background: rgba(245,239,230,0.04);
+    border: 1px solid rgba(196,96,58,0.2);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .marker-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--terracotta);
+  }
+
+  .marker-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+
+  .marker-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+  }
+
+  .marker-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  /* SCENE TABS */
+  .scene-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(196,96,58,0.2);
+    padding-bottom: 0;
+  }
+
+  .scene-tab {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dust);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .scene-tab.active {
+    color: var(--terracotta);
+    border-bottom-color: var(--terracotta);
+  }
+
+  .scene-content { display: none; }
+  .scene-content.active { display: block; }
+
+  .timestamp-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: rgba(196,96,58,0.15);
+    border: 1px solid rgba(196,96,58,0.3);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+
+  /* CONCLUSION */
+  .conclusion-section {
+    background: linear-gradient(
+      135deg,
+      rgba(196,96,58,0.08) 0%,
+      rgba(26,20,16,1) 50%,
+      rgba(212,168,67,0.05) 100%
+    );
+    padding: 7rem 0;
+  }
+
+  .conclusion-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* BIBLIOGRAPHY */
+  .bib-section {
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .bib-entry {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(196,96,58,0.1);
+    font-size: 0.9rem;
+    color: rgba(245,239,230,0.7);
+    line-height: 1.7;
+  }
+
+  .bib-entry:last-child { border-bottom: none; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--cream);
+    max-width: 800px;
+    margin: 4rem auto;
+    text-align: center;
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .pull-quote::before, .pull-quote::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .pull-quote::before { top: 0; }
+  .pull-quote::after { bottom: 0; }
+
+  .pull-quote em { color: var(--terracotta); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid rgba(196,96,58,0.15);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--light-text);
+    text-transform: uppercase;
+  }
+
+  /* FULL BG SECTION */
+  .full-section {
+    width: 100%;
+    padding: 7rem 3rem;
+  }
+
+  .full-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* INTRO SECTION */
+  .intro-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .intro-sticky {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .intro-sticky .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(196,96,58,0.15);
+    line-height: 1;
+    margin-bottom: -2rem;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(196,96,58,0.1), rgba(212,168,67,0.05));
+    border: 1px solid rgba(196,96,58,0.25);
+    border-radius: 8px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+  }
+
+  .highlight-box p { max-width: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.2rem; }
+    .hero { padding: 5rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .theory-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .markers-grid { grid-template-columns: 1fr; }
+    .intro-section { grid-template-columns: 1fr; }
+    .full-section { padding: 4rem 1.5rem; }
+    .close-reading-inner { padding: 0 1.5rem; }
+    .conclusion-inner { padding: 0 1.5rem; }
+    .bib-section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Lady Bird — Feminist Media Studies</div>
+  <ul>
+    <li><a href="#intro">About</a></li>
+    <li><a href="#theory">Framework</a></li>
+    <li><a href="#close-reading">Close Reading</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#bibliography">Bibliography</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tag">Feminist Media Studies — Spring 2026</p>
+  <h1>Paying<br><em>Attention</em></h1>
+  <p class="hero-sub">Lady Bird, Postfeminist Girlhood, and the Myth of Escape</p>
+  <p class="hero-meta">Greta Gerwig, 2017 &nbsp;·&nbsp; Gill &amp; Wanzo &nbsp;·&nbsp; Victoria Niues</p>
+  <div class="hero-scroll"><span>Scroll</span></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INTRO / ABOUT -->
+<section id="intro">
+  <p class="section-label">Introduction</p>
+  <h2>The Postfeminist Promise<br>of <em>Becoming</em> Someone</h2>
+
+  <p>Greta Gerwig's 2017 film <em>Lady Bird</em> opens mid-argument. Christine McPherson — who insists on being called Lady Bird — and her mother Marion are driving home from a college visit, and within minutes Lady Bird has thrown herself out of a moving car. She is seventeen, furious, and absolutely certain that Sacramento is killing her. The film follows her through her senior year of high school, her desperate attempts to leave, and her eventual arrival in New York — the city she has dreamed of for as long as we know her.</p>
+
+  <p>On the surface, this is a familiar story. A girl wants to escape where she's from, reinvent herself somewhere new, and become who she was always meant to be. But <em>Lady Bird</em> is not that story — or rather, it is that story told with enough honesty to reveal the cracks in it. This project argues that <em>Lady Bird</em> uses Christine's fraught relationship with Sacramento to expose the limits of postfeminist self-invention. The film suggests that you cannot escape a place, a mother, or a self that has already shaped you — and that recognizing this is not failure, but a more honest kind of knowing.</p>
+
+  <blockquote>
+    <p>"Don't you think maybe they're the same thing — love and attention?"</p>
+    <cite>— Sister Sarah Joan, Lady Bird (2017)</cite>
+  </blockquote>
+
+  <p>Using Rosalind Gill's framework of postfeminist media culture and Rebecca Wanzo's concept of precarious-girl comedy, this project traces how the film initially seems to endorse the postfeminist logic of individual reinvention and escape, only to quietly dismantle it. Lady Bird performs ambition and desire for transformation because postfeminism tells her she should want more. But the film never lets that fantasy fully land — and it is in that gap, between what she thought leaving would do and what it actually does, that the most honest version of her story emerges.</p>
+
+  <div class="video-container">
+    <iframe src="https://www.youtube.com/embed/cNi_HC839Wo" frameborder="0" allowfullscreen></iframe>
+    <p class="video-caption">Official Trailer — Lady Bird (2017), dir. Greta Gerwig · A24</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THEORY -->
+<section id="theory">
+  <p class="section-label">Theoretical Framework</p>
+  <h2>Two Lenses for<br><em>One Girl</em></h2>
+
+  <p>To understand what <em>Lady Bird</em> is doing, we need two theoretical tools — one to explain why Lady Bird wants to escape, and one to explain why that escape doesn't work the way she imagines it will.</p>
+
+  <div class="theory-grid">
+    <div class="theory-card">
+      <h3>The Postfeminist Promise</h3>
+      <p class="author">Rosalind Gill — Postfeminist Media Culture (2007)</p>
+      <p>Gill argues that postfeminism operates as a sensibility — a cultural logic that frames femininity as a bodily property and life as a makeover project. At its core is the belief that women are autonomous agents who can freely choose to reinvent themselves. Postfeminism tells young women that the path to becoming who you are supposed to be is individual, personal, and driven by choice: rename yourself, leave what limits you, become someone better.</p>
+      <p>For Lady Bird, this logic is everywhere. She renames herself. She befriends wealthy girls. She applies to schools on the East Coast. She performs ambition as though ambition itself will transform her. But Gill is clear that this promise of individual reinvention is not freedom — it is a new form of discipline, one that places the entire weight of self-transformation on the individual while ignoring the structural forces — class, place, family — that actually shape who we are <span class="citation">(Gill, 153)</span>.</p>
+    </div>
+
+    <div class="theory-card">
+      <h3>The Precarious Girl</h3>
+      <p class="author">Rebecca Wanzo — Precarious-Girl Comedy (2016)</p>
+      <p>Wanzo introduces the concept of "precarious-girl comedy" to describe a genre defined not by triumph but by immobility — women who are stuck, unfinished, and unable to craft the world around them. These characters do not arrive at neat resolutions. Their abjection is not a phase they outgrow; it is a mode of being.</p>
+      <p>Lady Bird is a precarious girl. She does not know what she actually wants — she just knows she wants to want things. She cannot afford the life she imagines for herself. She arrives in New York and is still lost. Wanzo's framework helps us see that Lady Bird's messiness, her impulsiveness, her inability to become who postfeminism promised she could be, are not failures of character — they are the honest condition of a girl navigating a world that oversold the power of self-invention <span class="citation">(Wanzo, 29)</span>.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    "Postfeminism tells her the answer is to leave. Wanzo shows us she takes herself with her."
+  </div>
+
+  <p>Together, these two frameworks allow us to trace something the film does quietly but deliberately: it sets up the postfeminist logic of escape and reinvention, then uses the emotional and formal language of precarious-girl comedy to unravel it. The result is a film that feels like a coming-of-age story but operates more like a critique of what we tell girls coming-of-age looks like.</p>
+
+  <div class="highlight-box">
+    <p><strong style="color: var(--gold);">The argument in one sentence:</strong> Lady Bird cannot escape Sacramento — or herself — because the postfeminist promise of self-reinvention ignores the truth that Gill and Wanzo both circle: who you are is not a problem to be solved by leaving. It is something you carry, and eventually, something you learn to recognize as love.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLOSE READING -->
+<div class="close-reading-section" id="close-reading">
+  <div class="close-reading-inner">
+    <p class="section-label">Close Reading</p>
+    <h2>Two Scenes, One<br><em>Argument</em></h2>
+
+    <p>The following close readings analyze two scenes that together bookend the film's central argument. The first names what Lady Bird cannot yet feel. The second shows her finally feeling it.</p>
+
+    <div class="scene-tabs">
+      <button class="scene-tab active" onclick="showScene('scene1', this)">Scene 1 — Love & Attention</button>
+      <button class="scene-tab" onclick="showScene('scene2', this)">Scene 2 — New York / Christine</button>
+    </div>
+
+    <!-- SCENE 1 -->
+    <div class="scene-content active" id="scene1">
+      <div class="timestamp-badge">Timestamp: ~1:01:00</div>
+
+      <p>Lady Bird sits across from Sister Sarah Joan, the school guidance counselor, after her college essay has been read aloud. Sister Sarah Joan observes that Lady Bird clearly loves Sacramento — that her essay reveals someone who has been paying close, tender attention to her city. Lady Bird deflects, insisting she just pays attention. Sister Sarah Joan's response is the emotional and intellectual pivot point of the entire film: <em>"Don't you think maybe they're the same thing — love and attention?"</em></p>
+
+      <div class="markers-grid">
+        <div class="marker-card">
+          <p class="marker-type">Formal Marker</p>
+          <h4>The Camera Stays Still</h4>
+          <p>Gerwig frames this scene in close, quiet two-shots. There is no dramatic camera movement, no swelling score. The stillness is deliberate — the film refuses to aestheticize the moment into something cinematic. It stays close to Lady Bird's face as she receives something she doesn't quite know how to hold yet. The formal restraint mirrors Lady Bird's own emotional withholding: she is being given something true, and the camera registers her resistance to it without editorializing <span class="citation">(Lady Bird, 2017)</span>.</p>
+        </div>
+
+        <div class="marker-card">
+          <p class="marker-type">Narrative Marker</p>
+          <h4>The Postfeminist Logic Cracks</h4>
+          <p>This scene is the narrative rupture of Gill's postfeminist makeover paradigm. Up to this point, Lady Bird has been performing the script postfeminism wrote for her: rename yourself, reject where you are from, chase somewhere better. Sister Sarah Joan quietly names what that script cannot account for — that Lady Bird's attention to Sacramento, even in her rejection of it, is a form of love. The reinvention narrative requires forgetting. This scene refuses that <span class="citation">(Gill, 156)</span>. Lady Bird has not been escaping Sacramento. She has been paying it the most intimate attention.</p>
+        </div>
+
+        <div class="marker-card">
+          <p class="marker-type">Affective Marker</p>
+          <h4>Discomfited Recognition</h4>
+          <p>Wanzo describes the affective register of precarious-girl comedy as producing "discomfited pleasure" — we recognize something true and it makes us uncomfortable <span class="citation">(Wanzo, 28)</span>. This scene operates exactly that way. There is no punchline, but there is something funny about how completely Sister Sarah Joan has seen Lady Bird — funnier still that it's a nun who names it. The affect is tender and slightly unbearable. We feel, before Lady Bird does, that she is going to miss this. The scene produces an anticipatory grief that the film won't resolve until the very end.</p>
+        </div>
+      </div>
+
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/hRAQqUMwmJ8" frameborder="0" allowfullscreen></iframe>
+        <p class="video-caption">Lady Bird (2017) — "Don't you think maybe they're the same thing?" · A24</p>
+      </div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="scene-content" id="scene2">
+      <div class="timestamp-badge">Timestamp: ~1:30:00</div>
+
+      <p>Lady Bird is in New York. She made it. She got what she wanted. She gets drunk at a college party, ends up in the hospital, walks out alone into the city, hears church bells, and walks into a service. Then she calls her mom and leaves a voicemail — not as Lady Bird, but as Christine. It is the first time in the film she uses her own name. She describes driving through Sacramento in the early morning, listening to the radio, and says: <em>Did you feel that way about Sacramento? I think I do. I think I might love it. Christine."</em></p>
+
+      <div class="markers-grid">
+        <div class="marker-card">
+          <p class="marker-type">Formal Marker</p>
+          <h4>The Name Returns</h4>
+          <p>The formal choice that carries the most weight in this scene is purely sonic: she says Christine. For the entire film, that name has belonged to her mother's disappointment, to institutional authority, to everything she was trying to outrun. Gerwig gives it back to her here without ceremony. There is no dramatic score. She says it the way you say your own name when you finally mean it. The formal simplicity — a voicemail, a quiet street, morning light — is the film's most radical choice. It refuses to make the ending triumphant <span class="citation">(Lady Bird, 2017)</span>.</p>
+        </div>
+
+        <div class="marker-card">
+          <p class="marker-type">Narrative Marker</p>
+          <h4>The Makeover Failed. Something Truer Remains.</h4>
+          <p>This scene is the final dismantling of Gill's postfeminist makeover paradigm. Lady Bird arrived in New York and did not become someone else. She got sick. She was alone. The reinvention she staked everything on did not deliver a new self — it delivered her back to the self she had been performing away from. Crucially, she does not go home. She stays. But she stops pretending the leaving fixed her. The postfeminist promise was that escape equals becoming. The film says: escape equals, eventually, return — not in geography, but in knowing <span class="citation">(Gill, 153)</span>.</p>
+        </div>
+
+        <div class="marker-card">
+          <p class="marker-type">Affective Marker</p>
+          <h4>The Precarious Girl Arrives</h4>
+          <p>Wanzo writes that the precarious girl "makes a virtue of accepting her immobility when she cannot craft the world around her" <span class="citation">(Wanzo, 33)</span>. This scene is that acceptance. Christine cannot craft New York into what she imagined. She cannot make herself into who she thought she would become. What she can do — what she does — is finally stop performing. The affect here is not defeat. It is something more complicated: the quiet relief of being done pretending, and the grief of realizing what you paid attention to all along without knowing you loved it.</p>
+        </div>
+      </div>
+
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/cNi_HC839Wo?start=130" frameborder="0" allowfullscreen></iframe>
+        <p class="video-caption">Lady Bird (2017) — Final scenes, New York · A24 <br><em style="font-size:0.72rem; opacity:0.7;">Note: Full clip available on A24's official channel and streaming platforms</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONCLUSION -->
+<div class="conclusion-section" id="conclusion">
+  <div class="conclusion-inner">
+    <p class="section-label">Conclusion</p>
+    <h2>What Leaving<br><em>Actually Does</em></h2>
+
+    <p><em>Lady Bird</em> is not a film about coming home. It is a film about what you learn to see when you finally stop trying not to look. Christine McPherson spends her entire senior year performing the postfeminist logic that Gill describes — renaming herself, rejecting what limits her, constructing an identity out of aspiration and escape. And then she gets to New York, and the performance collapses. Not dramatically. Not in a single revelatory moment. Quietly, the way most performances end: she just stops.</p>
+
+    <p>What Wanzo's framework gives us is a way to understand why the collapse is not a failure. The precarious girl is not a cautionary tale. She is something more honest — a figure who makes visible what triumphant postfeminist girlhood conceals: that arriving somewhere new does not make you someone new. That the self is not a project you complete by choosing well. That immobility, uncertainty, and abjection are not obstacles to becoming yourself — they are part of the texture of it.</p>
+
+    <blockquote>
+      <p>"Maybe they're the same thing — love and attention."</p>
+      <cite>— And Christine had been paying attention the whole time.</cite>
+    </blockquote>
+
+    <p>What the film ultimately argues — through Sister Sarah Joan's observation and through Christine's voicemail — is that Lady Bird has always loved Sacramento. She just could not recognize it as love because postfeminism told her love looked like staying, and she was supposed to leave. The escape was not a betrayal of that love. It was what allowed her to finally name it. You cannot always know what you love until distance makes you feel its weight.</p>
+
+    <p>For a Feminist Media Studies lens, this matters because it asks us to reconsider what we expect from stories about girls and ambition. We are given so many narratives where the girl escapes the limiting place and becomes who she was meant to be elsewhere. <em>Lady Bird</em> offers something rarer and more complicated: a girl who escapes, who does not become who she imagined, and who discovers in that gap something true about herself that no reinvention could have manufactured. Gill and Wanzo together help us see that this is not a softer version of the liberation narrative. It is a critique of the liberation narrative — and a more generous one.</p>
+
+    <div class="pull-quote">
+      "Postfeminism promised her a new self at the end of the highway. What she found was the old one, finally named."
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BIBLIOGRAPHY -->
+<div class="bib-section" id="bibliography">
+  <p class="section-label">Bibliography</p>
+  <h2>Sources</h2>
+
+  <div class="bib-entry">
+    Gerwig, Greta, dir. <em>Lady Bird</em>. A24, 2017.
+  </div>
+  <div class="bib-entry">
+    Gill, Rosalind. "Postfeminist Media Culture: Elements of a Sensibility." <em>European Journal of Cultural Studies</em>, vol. 10, no. 2, 2007, pp. 147–166.
+  </div>
+  <div class="bib-entry">
+    Wanzo, Rebecca. "Precarious-Girl Comedy: Issa Rae, Lena Dunham, and Abjection Aesthetics." <em>Camera Obscura</em>, vol. 31, no. 2 (92), 2016, pp. 27–59.
+  </div>
+</div>
+
+<footer>
+  Feminist Media Studies · Spring 2026 · Final Project · Victoria Niues
+</footer>
+
+<script>
+  function showScene(sceneId, btn) {
+    document.querySelectorAll('.scene-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.scene-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(sceneId).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
